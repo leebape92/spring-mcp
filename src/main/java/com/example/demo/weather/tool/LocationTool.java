@@ -4,18 +4,22 @@ import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Component;
 
-import com.example.demo.weather.GeoPoint;
+import com.example.demo.config.OpenMeteoClient;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 
 @Component
+@RequiredArgsConstructor
+@Log4j2
 public class LocationTool {
 
-    @McpTool(name = "convert-coordinates", description = "도시명을 좌표로 변경합니다.", generateOutputSchema = true)
-    public GeoPoint convertCoordinates(@McpToolParam(description = "조회할 도시 이름") String cityName) {
-        GeoPoint point = GeoPoint.CITY_MAP.get(cityName);
-        if (point == null) {
-            throw new IllegalArgumentException("지원하지 않는 도시입니다: " + cityName);
-        }
+    private final OpenMeteoClient client;
 
-        return point;
+    @McpTool(name = "search-location", description = "명칭이 같은 도시가 있으므로 반드시 먼저 도시 또는 지역 이름으로 위도와 경도 후보 목록을 조회합니다.")
+    public String searchLocation(@McpToolParam(description = "검색할 도시 또는 지역명") String name) {
+        String locationResult = client.searchLocation(name);
+        log.info("locationResult ::: {}",locationResult);
+        return locationResult;
     }
 }
