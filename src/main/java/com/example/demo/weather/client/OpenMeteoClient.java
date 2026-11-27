@@ -1,4 +1,4 @@
-package com.example.demo.config;
+package com.example.demo.weather.client;
 
 import java.io.IOException;
 import java.net.URI;

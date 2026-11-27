@@ -3,7 +3,9 @@ package com.example.demo.weather.tool;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Component;
-import com.example.demo.config.OpenMeteoClient;
+
+import com.example.demo.weather.client.OpenMeteoClient;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 
